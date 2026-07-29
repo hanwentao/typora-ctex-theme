@@ -36,13 +36,17 @@
   --active-file-border-color: #cfcfc8;
   --primary-color:          #8b1a1a;
 
-  --font-song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+  --font-song: "LMRoman10", "CMU Serif", "Latin Modern Roman",
+               "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
                "SimSun", "宋体", Georgia, "Times New Roman", serif;
-  --font-hei:  "Heiti SC", "STHeiti", "PingFang SC", "Source Han Sans SC",
+  --font-hei:  "LMRoman10", "CMU Serif", "Latin Modern Roman",
+               "Heiti SC", "STHeiti", "PingFang SC", "Source Han Sans SC",
                "Noto Sans CJK SC", "Microsoft YaHei", "SimHei", "黑体",
                -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas,
+  --font-mono: "Maple Mono", "Maple Mono NF", "Maple Mono NF CN", "Maple Mono CN",
+               "SF Mono", "JetBrains Mono", Menlo, Consolas,
                "Liberation Mono", "Courier New", monospace;
+  --monospace: var(--font-mono);   /* Typora applies this to <code>/<pre> via base.css */
 }
 
 /* ============================== base ================================= */
@@ -123,8 +127,6 @@ html, body {
   font-size: 2em;
   text-align: center;
   margin: 0.2em 0 1em;
-  padding-bottom: 0.25em;
-  border-bottom: 1px solid var(--border);
 }
 #write h2 {
   font-size: 1.4em;
@@ -197,32 +199,42 @@ html, body {
 }
 
 /* ============================== code ================================= */
-#write code, #write tt {
+#write code,
+#write tt {
   font-family: var(--font-mono);
-  font-size: 0.88em;
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 3px;
-  padding: 0.1em 0.35em;
-  color: #b5302f;
+  font-size: 0.9em;
+  color: var(--text);
 }
 #write pre {
-  background: var(--code-bg);
-  border: 1px solid var(--code-border);
-  border-radius: 5px;
-  padding: 0.9em 1.1em;
-  margin: 1.2em 0;
-  line-height: 1.5;
-  font-size: 0.85em;
-  overflow: auto;
-}
-#write pre code {
   font-family: var(--font-mono);
+  font-size: 0.9em;
+  line-height: 1.35;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0.4em 0;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  tab-size: 4;
+}
+#write pre.md-fences {
+  overflow: visible;            /* keep visible so CodeMirror can measure line height */
+}
+#write pre.md-fences,
+#write pre.md-fences .CodeMirror,
+#write pre.md-fences .CodeMirror-lines,
+#write pre.md-fences .CodeMirror-line,
+#write pre.md-fences .CodeMirror pre {
+  line-height: 1.35;            /* override the document's 1.8 line-height, which would otherwise leak into code and desync the gutter */
+}
+#write pre code,
+#write pre.md-fences code {
+  font-family: inherit;
+  font-size: 1em;
+  color: inherit;
   background: none;
   border: 0;
   padding: 0;
-  color: var(--text);
-  font-size: 1em;
   white-space: pre;
 }
 
@@ -312,9 +324,12 @@ html, body {
 }
 #write .md-image img { background: none; }
 #write mjx-container,
-#write .math {
+#write .math,
+#write .md-inline-math,
+#write .md-inline-math-container {
   color: var(--text);
   font-size: 1.02em;
+  text-indent: 0;          /* stop the paragraph's 2em indent from leaking into inline math */
 }
 #write mjx-container[display="true"] {
   margin: 1.1em 0;
@@ -366,6 +381,6 @@ header, .ty-header { font-family: var(--font-hei); }
     page-break-inside: avoid;
   }
   #write a { color: var(--text); border-bottom: 0; }
-  #write pre, #write code { background: #fff; border: 1px solid #ddd; }
+  #write pre, #write code { background: transparent; border: 0; }
   @page { margin: 22mm 20mm; }
 }

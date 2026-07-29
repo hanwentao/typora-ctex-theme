@@ -58,9 +58,10 @@ macOS 下主题目录通常为：
 
 主题优先调用系统字体；如缺失会自动回退：
 
-- 宋体：`Songti SC` / `STSong` / `Source Han Serif SC` / `SimSun`
-- 黑体：`Heiti SC` / `STHeiti` / `PingFang SC` / `Source Han Sans SC` / `SimHei`
-- 等宽：`SF Mono` / `JetBrains Mono` / `Menlo` / `Consolas`
+- 英文/拉丁：`LMRoman10`（Latin Modern，LaTeX 默认字体）/ `CMU Serif`
+- 宋体（中文正文）：`Songti SC` / `STSong` / `Source Han Serif SC` / `SimSun`
+- 黑体（中文标题）：`Heiti SC` / `STHeiti` / `PingFang SC` / `Source Han Sans SC` / `SimHei`
+- 等宽（代码）：`Maple Mono` / `Maple Mono NF CN` / `Maple Mono CN` / `JetBrains Mono` / `Menlo`
 
 ## 许可证
 
