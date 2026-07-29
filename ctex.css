@@ -1,0 +1,380 @@
+/*
+ * Typora "CTeX" theme — mimics the look of LaTeX CTeX (ctexart).
+ *
+ * Heading convention (maps Markdown to LaTeX):
+ *   #   H1  -> document title  (\maketitle, centered, not numbered)
+ *   ##  H2  -> \section         (auto-numbered:  1   2   3 ...)
+ *   ### H3  -> \subsection      (auto-numbered:  1.1 1.2 ...)
+ *   #### H4 -> \subsubsection   (auto-numbered:  1.1.1 ...)
+ *
+ * Install:
+ *   Typora -> Preferences -> Appearance -> "Open Theme Folder", drop this
+ *   file in, then pick "CTeX" from the theme menu.
+ */
+
+/* ============================== palette ============================== */
+:root {
+  --bg:               #ffffff;
+  --text:             #242424;
+  --heading:          #111111;
+  --muted:            #595955;
+  --link:             #1756a9;
+  --link-hover:       #0d3d7a;
+  --accent:           #8b1a1a;       /* deep red, used sparingly */
+  --border:           #d9d7d0;
+  --code-bg:          #f6f5f2;
+  --code-border:      #e6e3dc;
+  --table-rule:       #2b2b2b;       /* booktabs heavy rule */
+  --table-mid:        #6f6f6f;       /* booktabs mid rule   */
+
+  --side-bar-bg-color:      #f4f4f2;
+  --control-text-color:     #3a3a3a;
+  --control-text-hover-color: #000;
+  --window-border:          #e3e3e0;
+  --active-file-bg-color:   #e6e6e2;
+  --active-file-text-color: #1a1a1a;
+  --active-file-border-color: #cfcfc8;
+  --primary-color:          #8b1a1a;
+
+  --font-song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC",
+               "SimSun", "宋体", Georgia, "Times New Roman", serif;
+  --font-hei:  "Heiti SC", "STHeiti", "PingFang SC", "Source Han Sans SC",
+               "Noto Sans CJK SC", "Microsoft YaHei", "SimHei", "黑体",
+               -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+}
+
+/* ============================== base ================================= */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-song);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#write {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 30px 120px;
+  font-family: var(--font-song);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  text-align: justify;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* ============================== selection =========================== */
+::selection {
+  background: rgba(139, 26, 26, 0.16);
+  color: inherit;
+}
+
+/* keep inline code readable inside headings */
+#write h1 code, #write h2 code, #write h3 code,
+#write h4 code, #write h5 code, #write h6 code {
+  color: var(--accent);
+  font-size: 0.82em;
+}
+
+/* collapsible details (Typora extension blocks) */
+#write details {
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: #fafafa;
+}
+#write summary {
+  font-family: var(--font-hei);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+/* ============================== paragraphs =========================== */
+#write > p {
+  margin: 0 0 0.85em;
+  text-indent: 2em;            /* CJK first-line indent (2 full-width chars) */
+}
+#write > p:first-of-type,
+#write > h1 + p,
+#write > h2 + p,
+#write > h3 + p,
+#write > h4 + p,
+#write > h5 + p,
+#write > h6 + p {
+  text-indent: 0;              /* LaTeX: no indent on the first paragraph */
+}
+#write li > p,
+#write blockquote p,
+#write table p {
+  text-indent: 0;
+  margin: 0;
+}
+
+/* ============================== headings ============================= */
+#write h1, #write h2, #write h3,
+#write h4, #write h5, #write h6 {
+  font-family: var(--font-hei);
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+#write h1 {                       /* title */
+  font-size: 2em;
+  text-align: center;
+  margin: 0.2em 0 1em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border);
+}
+#write h2 {
+  font-size: 1.4em;
+  margin: 2em 0 0.8em;
+  padding: 0;
+}
+#write h3 {
+  font-size: 1.2em;
+  margin: 1.5em 0 0.5em;
+}
+#write h4 {
+  font-size: 1.05em;
+  margin: 1.3em 0 0.4em;
+}
+#write h5 {
+  font-size: 0.95em;
+  margin: 1.1em 0 0.3em;
+}
+#write h6 {
+  font-size: 0.85em;
+  color: var(--muted);
+  margin: 1em 0 0.3em;
+}
+
+/* ---- LaTeX-style automatic section numbering ---- */
+#write { counter-reset: sec; }
+#write > h2 { counter-reset: sub; }
+#write > h3 { counter-reset: subsub; }
+
+#write > h2::before {
+  counter-increment: sec;
+  content: counter(sec) "\2002";
+}
+#write > h3::before {
+  counter-increment: sub;
+  content: counter(sec) "." counter(sub) "\2002";
+}
+#write > h4::before {
+  counter-increment: subsub;
+  content: counter(sec) "." counter(sub) "." counter(subsub) "\2002";
+}
+
+/* ============================== inline =============================== */
+#write a {
+  color: var(--link);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(23, 86, 169, 0.25);
+}
+#write a:hover {
+  color: var(--link-hover);
+  border-bottom-color: var(--link-hover);
+}
+#write strong { font-weight: 700; color: var(--heading); }
+#write em { font-style: italic; }
+#write del { color: var(--muted); }
+#write mark {
+  background: #fff3a8;
+  color: inherit;
+  padding: 0 0.15em;
+}
+#write sub, #write sup { font-size: 0.75em; line-height: 0; }
+#write kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: #fafafa;
+}
+
+/* ============================== code ================================= */
+#write code, #write tt {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 3px;
+  padding: 0.1em 0.35em;
+  color: #b5302f;
+}
+#write pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 5px;
+  padding: 0.9em 1.1em;
+  margin: 1.2em 0;
+  line-height: 1.5;
+  font-size: 0.85em;
+  overflow: auto;
+}
+#write pre code {
+  font-family: var(--font-mono);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 1em;
+  white-space: pre;
+}
+
+/* ---- GitHub-light-ish token colors (editor + export) ---- */
+#write .cm-keyword, #write .hljs-keyword       { color: #d73a49; }
+#write .cm-string,  #write .hljs-string         { color: #032f62; }
+#write .cm-number,  #write .hljs-number         { color: #005cc5; }
+#write .cm-comment, #write .hljs-comment        { color: #6a737d; font-style: italic; }
+#write .cm-variable-2, #write .hljs-title,
+#write .cm-variable-3, #write .hljs-title.function_ { color: #6f42c1; }
+#write .cm-builtin, #write .hljs-built_in,
+#write .cm-type,    #write .hljs-type           { color: #005cc5; }
+#write .cm-atom,    #write .hljs-literal        { color: #005cc5; }
+#write .cm-tag,     #write .hljs-tag            { color: #22863a; }
+#write .cm-attribute, #write .hljs-attr         { color: #6f42c1; }
+#write .cm-meta,    #write .hljs-meta           { color: #6a737d; }
+
+/* ============================== blockquote =========================== */
+#write blockquote {
+  border-left: 3px solid var(--accent);
+  background: none;
+  padding: 0.3em 1em;
+  margin: 1.2em 0;
+  color: var(--muted);
+}
+#write blockquote blockquote { margin: 0.4em 0; }
+
+/* ============================== lists =============================== */
+#write ul, #write ol {
+  margin: 0.5em 0 0.9em;
+  padding-left: 1.8em;
+}
+#write li { margin: 0.25em 0; }
+#write li > ul, #write li > ol { margin: 0.2em 0; }
+
+/* task list */
+#write .task-list-item { list-style: none; }
+#write .task-list-item input {
+  margin: 0 0.4em 0.15em -1.4em;
+  vertical-align: middle;
+}
+
+/* ============================== horizontal rule ====================== */
+#write hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2em auto;
+  width: 60%;
+}
+
+/* ============================== tables ============================== */
+#write table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1.4em auto;
+  width: auto;
+  max-width: 100%;
+  font-size: 0.95em;
+}
+#write th, #write td {
+  border: 0;
+  padding: 0.4em 0.9em;
+  text-align: inherit;
+}
+#write thead th {
+  border-top: 2px solid var(--table-rule);
+  border-bottom: 1px solid var(--table-mid);
+  font-family: var(--font-hei);
+  font-weight: 700;
+  color: var(--heading);
+}
+#write tbody tr:last-child td {
+  border-bottom: 2px solid var(--table-rule);
+}
+#write tbody tr:nth-child(even) td {
+  background: #faf9f6;
+}
+#write td {
+  border-bottom: 1px solid #ececec;
+}
+
+/* ============================== images / math ======================= */
+#write img {
+  max-width: 100%;
+  display: block;
+  margin: 1.2em auto;
+}
+#write .md-image img { background: none; }
+#write mjx-container,
+#write .math {
+  color: var(--text);
+  font-size: 1.02em;
+}
+#write mjx-container[display="true"] {
+  margin: 1.1em 0;
+}
+
+/* ============================== footnotes / defs ==================== */
+#write .md-footnote {
+  font-size: 0.8em;
+  color: var(--link);
+  vertical-align: super;
+}
+#write .footnote-line { font-size: 0.9em; color: var(--muted); }
+#write .md-def { color: var(--muted); font-size: 0.9em; }
+
+/* meta header (file name) */
+#typora-source .cm-header,
+header, .ty-header { font-family: var(--font-hei); }
+
+/* ============================== source-code mode ==================== */
+#typora-source .CodeMirror {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+#typora-source .CodeMirror cm-header1,
+#typora-source .cm-header-1 { font-family: var(--font-hei); }
+
+/* ============================== print / PDF export ================== */
+@media print {
+  html, body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #write {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-size: 11.5pt;
+    line-height: 1.65;
+  }
+  #write h1 { page-break-after: avoid; }
+  #write h2, #write h3, #write h4 {
+    page-break-after: avoid;
+    font-size: 1.15em;
+  }
+  #write h2 { font-size: 1.3em; }
+  #write table, #write pre, #write blockquote, #write img {
+    page-break-inside: avoid;
+  }
+  #write a { color: var(--text); border-bottom: 0; }
+  #write pre, #write code { background: #fff; border: 1px solid #ddd; }
+  @page { margin: 22mm 20mm; }
+}
