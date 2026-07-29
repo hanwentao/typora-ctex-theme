@@ -102,15 +102,6 @@ html, body {
   margin: 0 0 0.85em;
   text-indent: 2em;            /* CJK first-line indent (2 full-width chars) */
 }
-#write > p:first-of-type,
-#write > h1 + p,
-#write > h2 + p,
-#write > h3 + p,
-#write > h4 + p,
-#write > h5 + p,
-#write > h6 + p {
-  text-indent: 0;              /* LaTeX: no indent on the first paragraph */
-}
 #write li > p,
 #write blockquote p,
 #write table p {
